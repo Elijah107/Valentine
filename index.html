@@ -28,6 +28,13 @@
       max-width: 350px;
     }
 
+    .val-img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
     h1 {
       color: #e91e63;
       font-size: 24px;
@@ -65,6 +72,9 @@
 <body>
 
   <div class="card">
+    <!-- IMAGE -->
+    <img src="valentine.jpg" alt="Valentine" class="val-img">
+
     <h1>Will you be my Valentine? 💕</h1>
 
     <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
@@ -83,15 +93,11 @@
 
       noBtn.style.transform = `translate(${x}px, ${y}px)`;
 
-      // Make YES button grow each time NO is touched
       let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
       yesBtn.style.fontSize = (size + 2) + "px";
     }
 
-    // Desktop support
     noBtn.addEventListener("mouseover", moveNo);
-
-    // Mobile support
     noBtn.addEventListener("touchstart", moveNo);
 
     function yesClicked() {
